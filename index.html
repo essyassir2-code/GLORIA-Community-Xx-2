@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GLORIA Community Xx | Elite Gaming Hub</title>
+    <!-- Google Fonts: Modern, clean, gaming style -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Gaming-style background with grid and gradient */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.03) 0px, rgba(0, 255, 255, 0.03) 1px, transparent 1px, transparent 2px),
+                repeating-linear-gradient(90deg, rgba(0, 255, 255, 0.03) 0px, rgba(0, 255, 255, 0.03) 1px, transparent 1px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(10, 10, 20, 0.8), #050508);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff3366;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff5c8a;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 51, 102, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #ff3366, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #ff3366;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0ff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: #ff3366;
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .discord-nav-btn {
+            background: linear-gradient(135deg, #5865F2, #4752c4);
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 700 !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease !important;
+        }
+
+        .discord-nav-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.8);
+            background: linear-gradient(135deg, #4752c4, #5865F2);
+        }
+
+        /* Mobile menu */
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ff3366;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ffffff, #ff3366, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 5px rgba(255, 51, 102, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(255, 51, 102, 0.6); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #b0b0ff;
+            max-width: 650px;
+            margin: 1rem auto;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 2rem;
+            background: linear-gradient(95deg, #ff3366, #ff5c8a);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.4);
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.8);
+        }
+
+        /* ========== FEATURES SECTION ========== */
+        .features-section {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .section-title span {
+            color: #ff3366;
+            border-bottom: 3px solid #ff3366;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .feature-card {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            width: 300px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: #00ffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            color: #00ffff;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #c0c0e0;
+        }
+
+        /* ========== VIP SECTION (RED THEME) ========== */
+        .vip-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(30, 10, 20, 0.9), rgba(10, 5, 15, 0.95));
+            border-top: 1px solid rgba(255, 51, 102, 0.4);
+            border-bottom: 1px solid rgba(255, 51, 102, 0.4);
+        }
+
+        .vip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .vip-card {
+            background: linear-gradient(145deg, rgba(40, 15, 25, 0.9), rgba(20, 8, 18, 0.95));
+            border-radius: 28px;
+            padding: 2rem;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(255, 51, 102, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 51, 102, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .vip-card:hover::before {
+            left: 100%;
+        }
+
+        .vip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+            border-color: #ff3366;
+        }
+
+        .vip-icon {
+            font-size: 3rem;
+            color: #ff3366;
+            margin-bottom: 1rem;
+        }
+
+        .vip-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #ff5c8a;
+        }
+
+        .vip-card p {
+            color: #e0b0c0;
+            font-size: 0.95rem;
+        }
+
+        .vip-badge {
+            display: inline-block;
+            background: #ff3366;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* ========== GIVEAWAYS SECTION (RED THEME) ========== */
+        .giveaways-section {
+            padding: 5rem 0;
+            background: radial-gradient(circle at 30% 10%, rgba(50, 15, 25, 0.8), #0a050c);
+        }
+
+        .giveaways-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .giveaway-card {
+            background: rgba(30, 12, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 2rem;
+            width: 320px;
+            text-align: center;
+            border: 2px solid rgba(255, 51, 102, 0.6);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .giveaway-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(255, 51, 102, 0.6);
+            border-color: #ff3366;
+        }
+
+        .giveaway-icon {
+            font-size: 3rem;
+            color: #ff6666;
+            margin-bottom: 1rem;
+        }
+
+        .prize {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff5c8a;
+            margin: 0.8rem 0;
+        }
+
+        .giveaway-card h3 {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .giveaway-btn {
+            background: transparent;
+            border: 2px solid #ff3366;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: #ff3366;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .giveaway-btn:hover {
+            background: #ff3366;
+            color: white;
+            box-shadow: 0 0 15px #ff3366;
+        }
+
+        /* ========== DISCORD JOIN BANNER ========== */
+        .join-banner {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(95deg, #ff3366, #ff6680);
+            margin-top: 2rem;
+            border-radius: 40px;
+        }
+
+        .join-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #0a0a0f;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-top: 1rem;
+            transition: 0.3s;
+            border: 2px solid white;
+        }
+
+        .final-discord-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+            background: #1a1a2a;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #030308;
+            padding: 2.5rem 1rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 51, 102, 0.3);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-social a {
+            color: #ff88aa;
+            font-size: 1.5rem;
+            margin-left: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: #ff3366;
+            text-shadow: 0 0 10px #ff3366;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #8a8aaa;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .feature-card, .vip-card, .giveaway-card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        /* Animation classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.7s ease;
+        }
+        .fade-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">GLORIA <span>Community Xx</span></div>
+        <div class="menu-icon" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#vip">VIP</a></li>
+            <li><a href="#giveaways">Giveaways</a></li>
+            <li><a href="https://discord.gg/nE2PjCyJ" class="discord-nav-btn" target="_blank"><i class="fab fa-discord"></i> Join Discord</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="container hero-content fade-up">
+                <h1>⚡ GLORIA Community Xx ⚡</h1>
+                <p class="hero-subtitle">Where legends are forged in neon fire. Competitive gaming, exclusive perks, and a brotherhood like no other.</p>
+                <a href="https://discord.gg/nE2PjCyJ" target="_blank" class="hero-cta">
+                    <i class="fab fa-discord"></i> ENTER THE REALM
+                </a>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION (GAMING, CHAT, EVENTS) -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title fade-up"><span>✦ CORE FEATURES ✦</span></h2>
+                <div class="features-grid">
+                    <div class="feature-card fade-up">
+                        <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>Gaming</h3>
+                        <p>Ranked queues, tournaments, LFG channels, and dedicated hubs for Valorant, CS2, Apex, and more.</p>
+                    </div>
+                    <div class="feature-card fade-up">
+                        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                        <h3>Chat & Lounge</h3>
+                        <p>Active voice zones, memes, music bots, and a tight-knit global community 24/7.</p>
+                    </div>
+                    <div class="feature-card fade-up">
+                        <div class="feature-icon"><i class="fas fa-calendar-star"></i></div>
+                        <h3>Events</h3>
+                        <p>Weekly game nights, movie marathons, community contests, and special collabs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIP SECTION (RED THEME) -->
+        <section id="vip" class="vip-section">
+            <div class="container">
+                <h2 class="section-title fade-up"><span>🔥 VIP MEMBERSHIP 🔥</span></h2>
+                <div class="vip-grid">
+                    <div class="vip-card fade-up">
+                        <div class="vip-icon"><i class="fas fa-crown"></i></div>
+                        <h3>Elite Role</h3>
+                        <p>Exclusive VIP role with shiny red name, access to secret channels, and priority support.</p>
+                        <span class="vip-badge">Exclusive</span>
+                    </div>
+                    <div class="vip-card fade-up">
+                        <div class="vip-icon"><i class="fas fa-gem"></i></div>
+                        <h3>Premium Perks</h3>
+                        <p>Early access to events, private voice zones, and monthly Nitro giveaways.</p>
+                        <span class="vip-badge">Rewards</span>
+                    </div>
+                    <div class="vip-card fade-up">
+                        <div class="vip-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Tournament Priority</h3>
+                        <p>Guaranteed slots in competitive tournaments, coaching sessions, and more.</p>
+                        <span class="vip-badge">Competitive</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GIVEAWAYS SECTION (RED THEME) -->
+        <section id="giveaways" class="giveaways-section">
+            <div class="container">
+                <h2 class="section-title fade-up"><span>🎁 ACTIVE GIVEAWAYS 🎁</span></h2>
+                <div class="giveaways-grid">
+                    <div class="giveaway-card fade-up">
+                        <div class="giveaway-icon"><i class="fas fa-headset"></i></div>
+                        <h3>Gaming Headset</h3>
+                        <div class="prize">$150 Value</div>
+                        <p>High-end RGB gaming headset. Join and react to win!</p>
+                        <a href="https://discord.gg/nE2PjCyJ" target="_blank" class="giveaway-btn">Enter Now →</a>
+                    </div>
+                    <div class="giveaway-card fade-up">
+                        <div class="giveaway-icon"><i class="fab fa-discord"></i></div>
+                        <h3>Nitro Classic</h3>
+                        <div class="prize">3 Months</div>
+                        <p>3x Discord Nitro gift cards for active members.</p>
+                        <a href="https://discord.gg/nE2PjCyJ" target="_blank" class="giveaway-btn">Claim Entry →</a>
+                    </div>
+                    <div class="giveaway-card fade-up">
+                        <div class="giveaway-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>Steam Gift Card</h3>
+                        <div class="prize">$50 Steam</div>
+                        <p>Weekly competition winner takes the prize!</p>
+                        <a href="https://discord.gg/nE2PjCyJ" target="_blank" class="giveaway-btn">Participate →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL DISCORD JOIN SECTION -->
+        <div class="container">
+            <div class="join-banner fade-up">
+                <h2><i class="fab fa-discord"></i> Join GLORIA Community Xx Today!</h2>
+                <p>Be part of an epic gaming brotherhood. Click below to enter our Discord realm.</p>
+                <a href="https://discord.gg/nE2PjCyJ" target="_blank" class="final-discord-btn">
+                    <i class="fab fa-discord"></i> JOIN NOW - 1000+ MEMBERS
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <div class="logo" style="font-size: 1.2rem;">GLORIA <span>Community Xx</span></div>
+                <p style="font-size: 0.75rem; margin-top: 6px;">© 2025 — Elite Gaming Hub</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Twitch"><i class="fab fa-twitch"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>⚡ Neon dreams • No toxicity • Glory awaits ⚡</span>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when any nav link is clicked and smooth scroll for internal links
+        const allNavLinks = document.querySelectorAll('.nav-links a');
+        allNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Intersection Observer for fade-up animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+        
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Small console log to confirm link is set correctly
+        console.log("✅ GLORIA Community Xx website live | Discord invite: https://discord.gg/nE2PjCyJ");
+    </script>
+</body>
+</html>
